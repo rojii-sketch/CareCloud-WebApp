@@ -63,19 +63,41 @@ def login_success_router(request):
 # 2. DOCTOR DASHBOARD
 @login_required
 def doctor_dashboard(request):
-    # Security: Kick them out if they aren't a doctor
+    # 1. Security Check: Kick them out if they aren't a doctor
     if not request.user.groups.filter(name='Doctors').exists():
         return redirect('index')
-    
-    # Logic: Find appointments where the doctor name matches the User's Last Name
-    # Example: User "Walter White" will see appointments for "Dr. Walter White"
+
+    # 2. HANDLE ACCEPT BUTTON (POST Request)
+    if request.method == "POST":
+        # Get data from the HTML form
+        appointment_id = request.POST.get('appointment_id')
+        reply_message = request.POST.get('doctor_reply')
+        
+        try:
+            # Find the specific appointment in the database
+            appointment = Appointment.objects.get(id=appointment_id)
+            
+            # Update the status and save the note
+            appointment.status = "Approved"
+            appointment.doctor_reply = reply_message
+            appointment.save()
+            
+        except Appointment.DoesNotExist:
+            # Safety check in case the ID is wrong
+            pass 
+        
+        # Refresh the page to show the Green Status
+        return redirect('doctor_dashboard')
+
+    # 3. DISPLAY APPOINTMENTS (GET Request)
+    # Logic: Find appointments matching the User's Last Name
     doctor_last_name = request.user.last_name 
     
     # We use 'icontains' so "White" matches "Dr. Walter White"
-    my_appointments = Appointment.objects.filter(doctor__icontains=doctor_last_name)
+    # .order_by('-id') puts the newest appointments at the top
+    my_appointments = Appointment.objects.filter(doctor__icontains=doctor_last_name).order_by('-id')
     
     return render(request, 'doctor_dashboard.html', {'appointments': my_appointments})
-
 # 3. ICT DASHBOARD
  # Import User model to count doctors
 

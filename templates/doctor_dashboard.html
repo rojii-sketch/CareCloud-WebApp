@@ -26,23 +26,49 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody>
+         <tbody>
             {% for apt in appointments %}
             <tr>
               <td class="fw-bold">{{ apt.name }}</td>
               <td>{{ apt.date }}</td>
               <td>{{ apt.phone }}</td>
-              <td><span class="badge bg-secondary">{{ apt.department }}</span></td>
               <td>{{ apt.message }}</td>
+
               <td>
-                <button class="btn btn-sm btn-outline-success">Accept</button>
+                {% if apt.status == 'Pending' %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% else %}
+                    <span class="badge bg-success">Approved</span>
+                {% endif %}
+              </td>
+
+              <td>
+                {% if apt.status == 'Pending' %}
+                    <form method="POST" action="{% url 'doctor_dashboard' %}">
+                        {% csrf_token %}
+                        
+                        <input type="hidden" name="appointment_id" value="{{ apt.id }}">
+                        
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="doctor_reply" class="form-control" placeholder="Set Time (e.g. 2pm)" required>
+                            
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-1"></i>Accept
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <small class="text-muted">
+                        <i class="fas fa-check-double text-success me-1"></i>
+                        Note: {{ apt.doctor_reply }}
+                    </small>
+                {% endif %}
               </td>
             </tr>
             {% empty %}
             <tr>
-              <td colspan="6" class="text-center py-4">
-                  <i class="fas fa-check-circle text-success fa-2x mb-2"></i><br>
-                  No pending appointments found.
+              <td colspan="7" class="text-center py-5 text-muted">
+                  <h4>No appointments found.</h4>
               </td>
             </tr>
             {% endfor %}
