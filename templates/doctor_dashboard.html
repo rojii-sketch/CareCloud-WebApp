@@ -1,0 +1,56 @@
+{% extends "starter-page.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container mt-5" data-aos="fade-up">
+    
+    <div class="section-title">
+      <h2>Doctor's Dashboard</h2>
+      <p>Welcome back, Dr. {{ request.user.last_name }}</p>
+    </div>
+
+    <div class="card shadow border-0">
+      <div class="card-header text-white" style="background-color: var(--accent-color);">
+        <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>My Appointments</h4>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Date/Time</th>
+              <th>Phone</th>
+              <th>Department</th>
+              <th>Message</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for apt in appointments %}
+            <tr>
+              <td class="fw-bold">{{ apt.name }}</td>
+              <td>{{ apt.date }}</td>
+              <td>{{ apt.phone }}</td>
+              <td><span class="badge bg-secondary">{{ apt.department }}</span></td>
+              <td>{{ apt.message }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-success">Accept</button>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                  <i class="fas fa-check-circle text-success fa-2x mb-2"></i><br>
+                  No pending appointments found.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "starter-page.html" %}
+
+{% block title %}Staff Hub{% endblock %}
+
+{% block content %}
+<section class="section" style="min-height: 80vh; background-color: #f6f9ff;">
+  <div class="container mt-5" data-aos="fade-up">
+
+    <div class="text-center mb-5">
+      <h1 style="color: var(--heading-color);">Taita Taveta RH Staff Portal</h1>
+      <p class="lead">Welcome, {{ request.user.first_name }} ({{ role }})</p>
+    </div>
+
+    <div class="row justify-content-center">
+      
+      <div class="col-md-5 mb-4">
+        <div class="card h-100 shadow border-0 hover-effect">
+          <div class="card-body text-center p-5">
+            <i class="fas fa-laptop-medical fa-4x mb-3" style="color: var(--accent-color);"></i>
+            <h3>My Workspace</h3>
+            <p class="text-muted">Access your appointments, patient records, and daily tasks.</p>
+            
+            {% if is_doctor %}
+                <a href="{% url 'doctor_dashboard' %}" class="btn btn-primary btn-lg rounded-pill px-5" style="background-color: var(--accent-color);">
+                    Open Doctor Dashboard
+                </a>
+            {% elif is_ict %}
+                <a href="{% url 'ict_dashboard' %}" class="btn btn-primary btn-lg rounded-pill px-5" style="background-color: var(--accent-color);">
+                    Open ICT Dashboard
+                </a>
+            {% else %}
+                <button class="btn btn-secondary" disabled>No Dashboard Assigned</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if is_staff_user %}
+      <div class="col-md-5 mb-4">
+        <div class="card h-100 shadow border-0 hover-effect">
+          <div class="card-body text-center p-5">
+            <i class="fas fa-cogs fa-4x text-dark mb-3"></i>
+            <h3>Database Backend</h3>
+            <p class="text-muted">Manage users, reset passwords, and fix data errors.</p>
+            <a href="/admin/" target="_blank" class="btn btn-dark btn-lg rounded-pill px-5">
+                Login to Backend
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

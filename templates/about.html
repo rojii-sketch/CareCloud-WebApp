@@ -1,0 +1,54 @@
+{% extends "starter-page.html" %}
+
+{% load static %}
+{% block title %}About - Taita Taveta RH{% endblock %}
+
+{% block content %}
+ <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4 gx-5">
+
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="200">
+
+            <img src="{% static 'assets/img/about.jpg' %}" class="img-fluid rounded-4 mb-4" alt="">
+            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+          </div>
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <h3>About Taita Taveta Referral Hospital</h3>
+            <p>
+              Located in the heart of Voi, we are the premier public health facility in Taita Taveta County. We are dedicated to providing affordable, high-quality specialized healthcare while serving as a center of excellence for medical training and research.
+            </p>
+            <ul>
+              <li>
+                <i class="fa-solid fa-vial-circle-check"></i>
+                <div>
+                  <h5>Advanced Diagnostic Laboratory</h5>
+                  <p>Our ISO-certified labs provide accurate and timely results, supporting our doctors in diagnosis and offering students exposure to modern pathology technologies.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-pump-medical"></i>
+                <div>
+                  <h5>Modern Critical Care Equipment</h5>
+                  <p>We are equipped with state-of-the-art ICU, HDU, and Renal Dialysis units to handle complex medical emergencies and chronic conditions effectively.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-heart-circle-xmark"></i>
+                <div>
+                  <h5>Combatting Non-Communicable Diseases</h5>
+                  <p>We host specialized clinics for hypertension, diabetes, and cardiac care, focusing on community awareness, prevention, and long-term management.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    {% endblock %}

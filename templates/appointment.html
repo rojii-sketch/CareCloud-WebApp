@@ -1,0 +1,112 @@
+{% extends "starter-page.html" %}
+{% load static %}
+{% block title %}Book Appointment - Taita Taveta RH{% endblock %}
+
+{% block content %}
+
+    <section id="appointment" class="appointment section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Book an Appointment</h2>
+        <p>Schedule a consultation with our specialists. For immediate medical emergencies, please visit the Casualty Department directly.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show mt-3 mb-4 shadow-sm" role="alert" style="border-left: 5px solid #198754;">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill fs-4 me-3 text-success"></i>
+                        <div>
+                            <strong>Success!</strong> {{ message }}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% if user.is_authenticated %}
+
+        <form action="" method="post" role="form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <input type="text" name="name" class="form-control" id="name" placeholder="Patient's Full Name" required value="{{ user.username }}">
+            </div>
+            <div class="col-md-4 form-group mt-3 mt-md-0">
+              <input type="email" class="form-control" name="email" id="email" placeholder="Email Address" required value="{{ user.email }}">
+            </div>
+            <div class="col-md-4 form-group mt-3 mt-md-0">
+              <input type="tel" class="form-control" name="phone" id="phone" placeholder="Phone Number" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 form-group mt-3">
+              <input type="datetime-local" name="date" class="form-control datepicker" id="date" required>
+            </div>
+            <div class="col-md-4 form-group mt-3">
+              <select name="department" id="department" class="form-select" required>
+                <option value="">Select Department</option>
+                <option value="Cardiology">Cardiology (Heart)</option>
+                <option value="Neurology">Neurology (Brain/Spine)</option>
+                <option value="Hepatology">Hepatology (Liver)</option>
+                <option value="Pediatrics">Pediatrics (Children)</option>
+                <option value="Eye Care">Eye Care (Ophthalmology)</option>
+                <option value="Orthopedics">Orthopedics (Bones)</option>
+                <option value="General Surgery">General Surgery</option>
+              </select>
+            </div>
+            <div class="col-md-4 form-group mt-3">
+              <select name="doctor" id="doctor" class="form-select" required>
+                <option value="">Select Specialist</option>
+                <option value="Dr. Walter White">Dr. Walter White</option>
+                <option value="Dr. Sarah Johnson">Dr. Sarah Johnson</option>
+                <option value="Dr. William Anderson">Dr. William Anderson</option>
+                <option value="Dr. Amanda Jepson">Dr. Amanda Jepson</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <textarea class="form-control" name="message" rows="5" placeholder="Briefly describe the medical issue or reason for visit (Optional)"></textarea>
+          </div>
+          
+          <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5" style="background-color: var(--accent-color); border: none;">Make an Appointment</button>
+          </div>
+       
+        </form>
+
+        {% else %}
+        
+        <div class="text-center p-5 border rounded-4 bg-light">
+            <i class="bi bi-lock-fill display-4 text-muted mb-3"></i>
+            <h3>Login Required</h3>
+            <p class="lead text-muted mb-4">You must have an account to schedule an appointment with our specialists.</p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary btn-lg px-4" style="background-color: var(--accent-color);">
+                    Login
+                </a>
+                <a href="{% url 'signup' %}" class="btn btn-outline-dark btn-lg px-4">
+                    Create Patient Account
+                </a>
+            </div>
+        </div>
+
+    {% endif %}
+
+      </div>
+
+    </section>
+{% endblock %}
